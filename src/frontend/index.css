@@ -1,0 +1,177 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@font-face {
+  font-family: "Bricolage Grotesque";
+  src: url("/assets/fonts/BricolageGrotesque-VariableFont.woff2") format("woff2");
+  font-weight: 100 900;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "Cabinet Grotesk";
+  src: url("/assets/fonts/CabinetGrotesk-Variable.woff2") format("woff2");
+  font-weight: 100 900;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "Geist Mono";
+  src: url("/assets/fonts/GeistMono-VariableFont.woff2") format("woff2");
+  font-weight: 100 900;
+  font-display: swap;
+}
+
+@layer base {
+  :root {
+    --radius: 0.25rem;
+
+    /* Edit Wars — Dark Esport / Military Battlefield */
+    --background: 0.1 0.005 260;
+    --foreground: 0.94 0.01 260;
+
+    --card: 0.13 0.008 260;
+    --card-foreground: 0.94 0.01 260;
+
+    --popover: 0.15 0.01 260;
+    --popover-foreground: 0.94 0.01 260;
+
+    /* Electric cyan — primary CTA */
+    --primary: 0.75 0.18 196;
+    --primary-foreground: 0.08 0.005 260;
+
+    --secondary: 0.18 0.01 260;
+    --secondary-foreground: 0.82 0.01 260;
+
+    --muted: 0.18 0.01 260;
+    --muted-foreground: 0.5 0.01 260;
+
+    --accent: 0.22 0.015 260;
+    --accent-foreground: 0.94 0.01 260;
+
+    --destructive: 0.63 0.22 25;
+    --destructive-foreground: 0.98 0 0;
+
+    --border: 0.22 0.015 260;
+    --input: 0.2 0.015 260;
+    --ring: 0.75 0.18 196;
+
+    /* Rating badge token colors (referenced via CSS vars in components) */
+    --rating-s: 0.82 0.18 85;    /* gold */
+    --rating-a: 0.62 0.2 250;    /* electric blue */
+    --rating-b: 0.68 0.18 150;   /* green */
+    --rating-c: 0.5 0.01 260;    /* steel gray */
+
+    --chart-1: 0.75 0.18 196;
+    --chart-2: 0.82 0.18 85;
+    --chart-3: 0.68 0.18 150;
+    --chart-4: 0.62 0.2 250;
+    --chart-5: 0.63 0.22 25;
+
+    --sidebar: 0.12 0.008 260;
+    --sidebar-foreground: 0.94 0.01 260;
+    --sidebar-primary: 0.75 0.18 196;
+    --sidebar-primary-foreground: 0.08 0.005 260;
+    --sidebar-accent: 0.18 0.01 260;
+    --sidebar-accent-foreground: 0.94 0.01 260;
+    --sidebar-border: 0.22 0.015 260;
+    --sidebar-ring: 0.75 0.18 196;
+  }
+
+  * {
+    @apply border-border;
+  }
+
+  html {
+    color-scheme: dark;
+  }
+
+  body {
+    @apply bg-background text-foreground;
+    font-family: "Cabinet Grotesk", sans-serif;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+}
+
+@layer utilities {
+  .font-display {
+    font-family: "Bricolage Grotesque", sans-serif;
+  }
+  .font-mono-code {
+    font-family: "Geist Mono", monospace;
+  }
+
+  /* Noise/grain texture overlay */
+  .grain-overlay::before {
+    content: "";
+    position: fixed;
+    inset: 0;
+    pointer-events: none;
+    z-index: 9999;
+    opacity: 0.025;
+    background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 512 512' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.75' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+    background-repeat: repeat;
+    background-size: 256px 256px;
+  }
+
+  /* Cyber border glow */
+  .glow-primary {
+    box-shadow: 0 0 0 1px oklch(var(--primary) / 0.3), 0 0 20px oklch(var(--primary) / 0.1);
+  }
+  .glow-primary-strong {
+    box-shadow: 0 0 0 1px oklch(var(--primary) / 0.5), 0 0 30px oklch(var(--primary) / 0.2);
+  }
+
+  /* Rating badge glows */
+  .glow-s {
+    box-shadow: 0 0 12px oklch(var(--rating-s) / 0.5), 0 0 2px oklch(var(--rating-s) / 0.8);
+  }
+  .glow-a {
+    box-shadow: 0 0 12px oklch(var(--rating-a) / 0.5), 0 0 2px oklch(var(--rating-a) / 0.8);
+  }
+  .glow-b {
+    box-shadow: 0 0 12px oklch(var(--rating-b) / 0.4), 0 0 2px oklch(var(--rating-b) / 0.7);
+  }
+  .glow-c {
+    box-shadow: 0 0 8px oklch(var(--rating-c) / 0.3);
+  }
+
+  /* Status badge variants */
+  .status-open {
+    background: oklch(var(--primary) / 0.15);
+    color: oklch(var(--primary));
+    border: 1px solid oklch(var(--primary) / 0.3);
+  }
+  .status-inprogress {
+    background: oklch(0.72 0.18 60 / 0.15);
+    color: oklch(0.82 0.18 60);
+    border: 1px solid oklch(0.72 0.18 60 / 0.3);
+  }
+  .status-completed {
+    background: oklch(var(--rating-b) / 0.15);
+    color: oklch(var(--rating-b));
+    border: 1px solid oklch(var(--rating-b) / 0.3);
+  }
+  .status-cancelled {
+    background: oklch(var(--destructive) / 0.15);
+    color: oklch(var(--destructive));
+    border: 1px solid oklch(var(--destructive) / 0.3);
+  }
+
+  /* Angular clip decoration */
+  .clip-corner {
+    clip-path: polygon(0 0, calc(100% - 12px) 0, 100% 12px, 100% 100%, 0 100%);
+  }
+
+  .scanline {
+    background-image: repeating-linear-gradient(
+      0deg,
+      transparent,
+      transparent 2px,
+      oklch(0 0 0 / 0.04) 2px,
+      oklch(0 0 0 / 0.04) 4px
+    );
+  }
+}
