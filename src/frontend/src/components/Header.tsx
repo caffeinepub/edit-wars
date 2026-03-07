@@ -1,6 +1,6 @@
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
-import { Bell, LogOut, Zap } from "lucide-react";
+import { Bell, LogOut } from "lucide-react";
 import { Link, useNavigate } from "react-router-dom";
 import { useAppData } from "../hooks/useAppData";
 import { useInternetIdentity } from "../hooks/useInternetIdentity";
@@ -38,10 +38,11 @@ export function Header() {
           className="flex items-center gap-2 group"
           data-ocid="nav.link"
         >
-          <div className="relative">
-            <Zap
-              className="h-5 w-5 text-primary transition-all group-hover:scale-110"
-              strokeWidth={2.5}
+          <div className="border-trace h-9 w-9 flex items-center justify-center shrink-0">
+            <img
+              src="/assets/generated/ew-logo-transparent.dim_64x64.png"
+              alt="EW Logo"
+              className="h-7 w-7 object-contain"
             />
           </div>
           <span className="font-display text-lg font-black tracking-tight text-foreground">

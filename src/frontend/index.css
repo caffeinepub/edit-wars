@@ -174,4 +174,46 @@
       oklch(0 0 0 / 0.04) 4px
     );
   }
+
+  /* Animated tracing border for EW logo */
+  .border-trace {
+    position: relative;
+    border-radius: 0.25rem;
+  }
+
+  .border-trace::before {
+    content: '';
+    position: absolute;
+    inset: -2px;
+    border-radius: inherit;
+    background: conic-gradient(
+      from var(--border-angle, 0deg),
+      transparent 75%,
+      oklch(0.75 0.18 196) 85%,
+      oklch(0.9 0.2 196) 90%,
+      oklch(0.75 0.18 196) 95%,
+      transparent 100%
+    );
+    animation: border-spin 2.5s linear infinite;
+    z-index: 0;
+  }
+
+  .border-trace::after {
+    content: '';
+    position: absolute;
+    inset: 1px;
+    border-radius: calc(0.25rem - 1px);
+    background: oklch(0.1 0.005 260);
+    z-index: 1;
+  }
+
+  .border-trace > * {
+    position: relative;
+    z-index: 2;
+  }
+
+  @keyframes border-spin {
+    0%   { --border-angle: 0deg; }
+    100% { --border-angle: 360deg; }
+  }
 }
